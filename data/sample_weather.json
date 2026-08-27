@@ -1,0 +1,38 @@
+{
+  "departure": {
+    "icao": "RKSI",
+    "metar": "RKSI 260800Z 27012KT 9999 FEW030 22/15 Q1013 NOSIG",
+    "taf": "TAF RKSI 260500Z 2606/2712 27010KT 9999 SCT030 TEMPO 2610/2614 4000 SHRA BKN020",
+    "wind": "270/12kt",
+    "visibility": "9999",
+    "ceiling": "FEW030",
+    "temperature": 22,
+    "dewpoint": 15,
+    "qnh": 1013,
+    "icingRisk": "Low",
+    "turbulenceRisk": "None",
+    "thunderstormRisk": "None"
+  },
+  "destination": {
+    "icao": "RJTT",
+    "metar": "RJTT 260800Z 18008KT 9999 FEW020 26/19 Q1010",
+    "taf": "TAF RJTT 260500Z 2606/2712 18010KT 9999 FEW020",
+    "wind": "180/08kt",
+    "visibility": "9999",
+    "ceiling": "FEW020",
+    "temperature": 26,
+    "icingRisk": "None",
+    "turbulenceRisk": "None"
+  },
+  "enroute": {
+    "sigmets": [],
+    "airmets": [],
+    "summary": "대체로 양호, 일부 구간 약한 강수 가능"
+  },
+  "alternate": {
+    "icao": "RJAA",
+    "name": "Narita",
+    "metar": "RJAA 260800Z 20010KT 9999 SCT025 25/18 Q1011",
+    "status": "Suitable"
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "notamId": "A1234/26",
+    "location": "RKSI",
+    "notamText": "RWY 15L/33R CLOSED DUE TO MAINTENANCE 260800/261200",
+    "start": "2026-08-26T08:00:00Z",
+    "end": "2026-08-26T12:00:00Z",
+    "affects": "Runway",
+    "severity": "High"
+  },
+  {
+    "notamId": "A1256/26",
+    "location": "RJTT",
+    "notamText": "ILS RWY 22 APPROACH UNAVAILABLE 260000/270000",
+    "start": "2026-08-26T00:00:00Z",
+    "end": "2026-08-27T00:00:00Z",
+    "affects": "Approach",
+    "severity": "Medium"
+  },
+  {
+    "notamId": "B0789/26",
+    "location": "ENROUTE",
+    "notamText": "TEMPORARY RESTRICTED AREA ACTIVATED NORTH OF BUSAN",
+    "start": "2026-08-26T06:00:00Z",
+    "end": "2026-08-26T18:00:00Z",
+    "affects": "Airspace",
+    "severity": "Low"
+  },
+  {
+    "notamId": "C0456/26",
+    "location": "RKSI",
+    "notamText": "TWY A PARTIALLY CLOSED BETWEEN A5-A7",
+    "start": "2026-08-26T00:00:00Z",
+    "end": "2026-08-28T23:59:00Z",
+    "affects": "Taxiway",
+    "severity": "Low"
+  },
+  {
+    "notamId": "A1301/26",
+    "location": "RJTT",
+    "notamText": "BIRD ACTIVITY INCREASED NEAR RWY 16/34",
+    "start": "2026-08-26T00:00:00Z",
+    "end": "2026-08-30T23:59:00Z",
+    "affects": "Wildlife",
+    "severity": "Medium"
+  }
+]

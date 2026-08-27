@@ -1,0 +1,100 @@
+@prefix : <http://www.example.org/aviation-flight-prep#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.example.org/aviation-flight-prep> a owl:Ontology ;
+    rdfs:label "Aviation Flight Preparation Ontology" ;
+    rdfs:comment "비행준비 AI 에이전트를 위한 핵심 온톨로지 v0.1 - Week 1 Expanded" ;
+    owl:versionInfo "0.1.0" .
+
+#################################################################
+# Classes - Core
+#################################################################
+:Flight a owl:Class ; rdfs:label "Flight" ; rdfs:comment "항공편" .
+:Aircraft a owl:Class ; rdfs:label "Aircraft" ; rdfs:comment "항공기" .
+:Pilot a owl:Class ; rdfs:label "Pilot" ; rdfs:comment "조종사" .
+:Airport a owl:Class ; rdfs:label "Airport" ; rdfs:comment "공항" .
+:WeatherCondition a owl:Class ; rdfs:label "WeatherCondition" ; rdfs:comment "기상 조건" .
+:NOTAM a owl:Class ; rdfs:label "NOTAM" ; rdfs:comment "공고" .
+:RiskAssessment a owl:Class ; rdfs:label "RiskAssessment" ; rdfs:comment "위험 평가" .
+:Briefing a owl:Class ; rdfs:label "Briefing" ; rdfs:comment "브리핑" .
+:Action a owl:Class ; rdfs:label "Action" ; rdfs:comment "조치" .
+:IMSAFE a owl:Class ; rdfs:label "IMSAFE" ; rdfs:comment "조종사 자가 점검" .
+:PAVE a owl:Class ; rdfs:label "PAVE" ; rdfs:comment "위험 관리 체크리스트" .
+
+#################################################################
+# Classes - Expanded (Day 1)
+#################################################################
+:Runway a owl:Class ; rdfs:label "Runway" ; rdfs:comment "활주로" .
+:MELItem a owl:Class ; rdfs:label "MELItem" ; rdfs:comment "Minimum Equipment List 항목" .
+:Fuel a owl:Class ; rdfs:label "Fuel" ; rdfs:comment "연료" .
+:PerformanceCalculation a owl:Class ; rdfs:label "PerformanceCalculation" ; rdfs:comment "성능 계산" .
+:AlternateAirport a owl:Class ; rdfs:label "AlternateAirport" ; rdfs:subClassOf :Airport .
+:SID a owl:Class ; rdfs:label "SID" ; rdfs:comment "Standard Instrument Departure" .
+:STAR a owl:Class ; rdfs:label "STAR" ; rdfs:comment "Standard Terminal Arrival Route" .
+:ApproachProcedure a owl:Class ; rdfs:label "ApproachProcedure" .
+:ExternalPressure a owl:Class ; rdfs:label "ExternalPressure" .
+:ChecklistItem a owl:Class ; rdfs:label "ChecklistItem" .
+
+#################################################################
+# Object Properties
+#################################################################
+:hasAircraft a owl:ObjectProperty ; rdfs:domain :Flight ; rdfs:range :Aircraft .
+:hasPilot a owl:ObjectProperty ; rdfs:domain :Flight ; rdfs:range :Pilot .
+:departsFrom a owl:ObjectProperty ; rdfs:domain :Flight ; rdfs:range :Airport .
+:arrivesAt a owl:ObjectProperty ; rdfs:domain :Flight ; rdfs:range :Airport .
+:hasWeather a owl:ObjectProperty ; rdfs:domain :Flight ; rdfs:range :WeatherCondition .
+:affectedBy a owl:ObjectProperty ; rdfs:domain :Flight ; rdfs:range :NOTAM .
+:hasRiskAssessment a owl:ObjectProperty ; rdfs:domain :Flight ; rdfs:range :RiskAssessment .
+:hasBriefing a owl:ObjectProperty ; rdfs:domain :Flight ; rdfs:range :Briefing .
+:satisfiesIMSAFE a owl:ObjectProperty ; rdfs:domain :Pilot ; rdfs:range :IMSAFE .
+:assessedByPAVE a owl:ObjectProperty ; rdfs:domain :RiskAssessment ; rdfs:range :PAVE .
+:hasRunway a owl:ObjectProperty ; rdfs:domain :Airport ; rdfs:range :Runway .
+:hasMEL a owl:ObjectProperty ; rdfs:domain :Aircraft ; rdfs:range :MELItem .
+:hasFuel a owl:ObjectProperty ; rdfs:domain :Aircraft ; rdfs:range :Fuel .
+:hasPerformance a owl:ObjectProperty ; rdfs:domain :Flight ; rdfs:range :PerformanceCalculation .
+:hasAlternate a owl:ObjectProperty ; rdfs:domain :Flight ; rdfs:range :AlternateAirport .
+:restricts a owl:ObjectProperty ; rdfs:domain :NOTAM ; rdfs:range :Runway .
+
+#################################################################
+# Data Properties
+#################################################################
+:flightId a owl:DatatypeProperty ; rdfs:domain :Flight ; rdfs:range xsd:string .
+:etd a owl:DatatypeProperty ; rdfs:domain :Flight ; rdfs:range xsd:dateTime .
+:eta a owl:DatatypeProperty ; rdfs:domain :Flight ; rdfs:range xsd:dateTime .
+:registration a owl:DatatypeProperty ; rdfs:domain :Aircraft ; rdfs:range xsd:string .
+:aircraftType a owl:DatatypeProperty ; rdfs:domain :Aircraft ; rdfs:range xsd:string .
+:overallRiskScore a owl:DatatypeProperty ; rdfs:domain :RiskAssessment ; rdfs:range xsd:integer .
+:recommendation a owl:DatatypeProperty ; rdfs:domain :RiskAssessment ; rdfs:range xsd:string .
+:metar a owl:DatatypeProperty ; rdfs:domain :WeatherCondition ; rdfs:range xsd:string .
+:taf a owl:DatatypeProperty ; rdfs:domain :WeatherCondition ; rdfs:range xsd:string .
+:notamId a owl:DatatypeProperty ; rdfs:domain :NOTAM ; rdfs:range xsd:string .
+:notamText a owl:DatatypeProperty ; rdfs:domain :NOTAM ; rdfs:range xsd:string .
+:runwayId a owl:DatatypeProperty ; rdfs:domain :Runway ; rdfs:range xsd:string .
+:fuelOnBoard a owl:DatatypeProperty ; rdfs:domain :Fuel ; rdfs:range xsd:float .
+:requiredFuel a owl:DatatypeProperty ; rdfs:domain :Fuel ; rdfs:range xsd:float .
+:icaoCode a owl:DatatypeProperty ; rdfs:domain :Airport ; rdfs:range xsd:string .
+
+#################################################################
+# Week 5 Expansion - MEL, Alternate, Contingency
+#################################################################
+:ContingencyPlan a owl:Class ; rdfs:label "ContingencyPlan" ; rdfs:comment "비정상/대체 계획" .
+:GoAroundProcedure a owl:Class ; rdfs:label "GoAroundProcedure" .
+:DispatchRelease a owl:Class ; rdfs:label "DispatchRelease" .
+
+:hasContingency a owl:ObjectProperty ; rdfs:domain :Flight ; rdfs:range :ContingencyPlan .
+:requiresAlternate a owl:ObjectProperty ; rdfs:domain :Flight ; rdfs:range :AlternateAirport .
+:hasGoAround a owl:ObjectProperty ; rdfs:domain :Flight ; rdfs:range :GoAroundProcedure .
+:melRestricts a owl:ObjectProperty ; rdfs:domain :MELItem ; rdfs:range :PerformanceCalculation .
+:alternateFor a owl:ObjectProperty ; rdfs:domain :AlternateAirport ; rdfs:range :Airport .
+
+:melItemId a owl:DatatypeProperty ; rdfs:domain :MELItem ; rdfs:range xsd:string .
+:melImpact a owl:DatatypeProperty ; rdfs:domain :MELItem ; rdfs:range xsd:string .
+:alternateRequired a owl:DatatypeProperty ; rdfs:domain :Flight ; rdfs:range xsd:boolean .
+:minFuelAlternate a owl:DatatypeProperty ; rdfs:domain :Fuel ; rdfs:range xsd:float .
+:dispatchStatus a owl:DatatypeProperty ; rdfs:domain :DispatchRelease ; rdfs:range xsd:string .
+
+# version bump comment
+# owl:versionInfo conceptually 0.2.0 Week5

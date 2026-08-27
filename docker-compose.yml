@@ -1,0 +1,9 @@
+services:
+  aeroprep:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONUNBUFFERED=1
+    # volumes optional for dev:
+    # - .:/app
